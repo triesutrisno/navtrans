@@ -17,7 +17,7 @@
             
             {{-- KODE PROVINSI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Provinsi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Provinsi *</label>
                 <input type="text"
                        name="propinsi_kode"
                        value="{{ old('propinsi_kode') }}"
@@ -31,7 +31,7 @@
 
             {{-- NAMA PROVINSI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Provinsi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Provinsi *</label>
                 <input type="text"
                        name="propinsi_nama"
                        value="{{ old('propinsi_nama') }}"

@@ -17,7 +17,7 @@
             
             {{-- KECAMATAN --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kecamatan</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kecamatan *</label>
                 <select name="kecamatan_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih Kecamatan --</option>
                     @foreach($kecamatan as $kec)
@@ -33,7 +33,7 @@
 
             {{-- KODE LOKASI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Lokasi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Lokasi *</label>
                 <input type="text"
                        name="lokasi_kode"
                        value="{{ old('lokasi_kode') }}"
@@ -46,7 +46,7 @@
 
             {{-- NAMA LOKASI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lokasi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lokasi *</label>
                 <input type="text"
                        name="lokasi_nama"
                        value="{{ old('lokasi_nama') }}"
@@ -59,7 +59,7 @@
 
             {{-- IS PLANT --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Is Plant</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Is Plant *</label>
                 <select name="is_plant" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih --</option>
                     <option value="1" {{ old('is_plant') === '1' ? 'selected' : '' }}>Ya</option>
@@ -72,7 +72,7 @@
 
             {{-- IS SHIPTO --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Is Shipto</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Is Shipto *</label>
                 <select name="is_shipto" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih --</option>
                     <option value="1" {{ old('is_shipto') === '1' ? 'selected' : '' }}>Ya</option>
@@ -137,7 +137,7 @@
 
             {{-- STATUS LOKASI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Status Lokasi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status Lokasi *</label>
                 <select name="lokasi_status" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih --</option>
                     <option value="1" {{ old('lokasi_status') === '1' ? 'selected' : '' }}>Aktif</option>
@@ -150,7 +150,7 @@
 
             {{-- TIPE LOKASI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Tipe Lokasi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Tipe Lokasi *</label>
                 <input type="text"
                        name="lokasi_tipe"
                        value="{{ old('lokasi_tipe') }}"

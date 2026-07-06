@@ -19,7 +19,7 @@
             
             {{-- PROVINSI INDUK --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Provinsi</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Provinsi *</label>
                 <select name="propinsi_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih Provinsi --</option>
                     @foreach($propinsi as $prop)
@@ -35,7 +35,7 @@
 
             {{-- KODE KOTA --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Kota</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Kota *</label>
                 <input type="text"
                        name="kota_kode"
                        value="{{ old('kota_kode', $data->kota_kode) }}"
@@ -49,7 +49,7 @@
 
             {{-- NAMA KOTA --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Kota</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Kota *</label>
                 <input type="text"
                        name="kota_nama"
                        value="{{ old('kota_nama', $data->kota_nama) }}"

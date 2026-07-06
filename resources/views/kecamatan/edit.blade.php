@@ -19,7 +19,7 @@
             
             {{-- KOTA INDUK --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kota/Kabupaten</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kota/Kabupaten *</label>
                 <select name="kota_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih Kota --</option>
                     @foreach($kota as $k)
@@ -35,7 +35,7 @@
 
             {{-- KODE KECAMATAN --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Kecamatan</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kode Kecamatan *</label>
                 <input type="text"
                        name="kecamatan_kode"
                        value="{{ old('kecamatan_kode', $data->kecamatan_kode) }}"
@@ -49,7 +49,7 @@
 
             {{-- NAMA KECAMATAN --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Kecamatan</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Kecamatan *</label>
                 <input type="text"
                        name="kecamatan_nama"
                        value="{{ old('kecamatan_nama', $data->kecamatan_nama) }}"

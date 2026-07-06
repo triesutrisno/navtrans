@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Customer;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class CustomerController extends Controller
 {
@@ -49,8 +50,9 @@ class CustomerController extends Controller
                 'max:100',
             ],
             'customer_npwp' => [
-                'nullable',
+                'required',
                 'max:25',
+                'unique:m_customer,customer_npwp',
             ],
             'customer_alamat' => [
                 'required',
@@ -70,6 +72,7 @@ class CustomerController extends Controller
         ], [
             'customer_nama.required' => 'Nama customer wajib diisi',
             'customer_nama.max' => 'Nama customer maksimal 100 karakter',
+            'customer_npwp.required' => 'NPWP wajib diisi',
             'customer_npwp.max' => 'NPWP maksimal 25 karakter',
             'customer_alamat.required' => 'Alamat customer wajib diisi',
             'customer_kontak.required' => 'Kontak customer wajib diisi',
@@ -123,8 +126,10 @@ class CustomerController extends Controller
                 'max:100',
             ],
             'customer_npwp' => [
-                'nullable',
+                'required',
                 'max:25',
+                Rule::unique('m_customer', 'customer_npwp')
+                    ->ignore($id, 'id'),
             ],
             'customer_alamat' => [
                 'required',
@@ -144,6 +149,7 @@ class CustomerController extends Controller
         ], [
             'customer_nama.required' => 'Nama customer wajib diisi',
             'customer_nama.max' => 'Nama customer maksimal 100 karakter',
+            'customer_npwp.required' => 'NPWP wajib diisi',
             'customer_npwp.max' => 'NPWP maksimal 25 karakter',
             'customer_alamat.required' => 'Alamat customer wajib diisi',
             'customer_kontak.required' => 'Kontak customer wajib diisi',

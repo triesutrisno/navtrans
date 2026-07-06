@@ -19,7 +19,7 @@
             
             {{-- NAMA CUSTOMER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Customer</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Customer *</label>
                 <input type="text"
                        name="customer_nama"
                        value="{{ old('customer_nama', $data->customer_nama) }}"
@@ -33,7 +33,7 @@
 
             {{-- NPWP CUSTOMER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">NPWP</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">NPWP *</label>
                 <input type="text"
                        name="customer_npwp"
                        value="{{ old('customer_npwp', $data->customer_npwp) }}"
@@ -47,7 +47,7 @@
 
             {{-- KONTAK CUSTOMER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Kontak / Telepon</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Kontak / Telepon *</label>
                 <input type="text"
                        name="customer_kontak"
                        value="{{ old('customer_kontak', $data->customer_kontak) }}"
@@ -61,7 +61,7 @@
 
             {{-- EMAIL CUSTOMER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
                 <input type="email"
                        name="customer_email"
                        value="{{ old('customer_email', $data->customer_email) }}"
@@ -75,7 +75,7 @@
 
             {{-- STATUS CUSTOMER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status *</label>
                 <select name="customer_status" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="1" {{ old('customer_status', $data->customer_status) == '1' ? 'selected' : '' }}>Aktif</option>
                     <option value="2" {{ old('customer_status', $data->customer_status) == '2' ? 'selected' : '' }}>Tidak Aktif</option>
@@ -87,7 +87,7 @@
 
             {{-- ALAMAT CUSTOMER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap *</label>
                 <textarea name="customer_alamat"
                           rows="4"
                           class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">{{ old('customer_alamat', $data->customer_alamat) }}</textarea>

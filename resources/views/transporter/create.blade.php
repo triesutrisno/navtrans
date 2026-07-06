@@ -6,7 +6,7 @@
     </a>
     > Tambah Data
 @endsection
-@section('subtitle', 'Halaman ini digunakan untuk melakukan tambah data master transporter kedalam sistem')
+@section('subtitle', 'Halaman ini digunakan untuk melakukan tambah data master transporter/vendor kedalam sistem')
 @section('content')
 
 <div class="p-3 md:p-6">
@@ -17,7 +17,7 @@
             
             {{-- NAMA TRANSPORTER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Transporter</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Transporter *</label>
                 <input type="text"
                        name="transporter_nama"
                        value="{{ old('transporter_nama') }}"
@@ -31,7 +31,7 @@
 
             {{-- PIC TRANSPORTER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Nama PIC</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Nama PIC *</label>
                 <input type="text"
                        name="transporter_pic"
                        value="{{ old('transporter_pic') }}"
@@ -45,7 +45,7 @@
 
             {{-- HP TRANSPORTER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">No. HP / Kontak</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">No. HP / Kontak *</label>
                 <input type="text"
                        name="transporter_hp"
                        value="{{ old('transporter_hp') }}"
@@ -59,7 +59,7 @@
 
             {{-- STATUS TRANSPORTER --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status *</label>
                 <select name="transporter_status" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="1" {{ old('transporter_status') == '1' ? 'selected' : '' }}>Aktif</option>
                     <option value="2" {{ old('transporter_status') == '2' ? 'selected' : '' }}>Tidak Aktif</option>
