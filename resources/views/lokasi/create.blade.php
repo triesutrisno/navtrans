@@ -9,6 +9,16 @@
 @section('subtitle', 'Halaman ini digunakan untuk melakukan tambah data master lokasi kedalam sistem')
 @section('content')
 
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const kecamatan = new TomSelect("#kecamatan_id",{
+        create:false
+    });
+
+});
+</script>
+
 <div class="p-3 md:p-6">
     {{-- CARD --}}
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
@@ -18,7 +28,7 @@
             {{-- KECAMATAN --}}
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Kecamatan *</label>
-                <select name="kecamatan_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <select name="kecamatan_id" id="kecamatan_id" class="w-full rounded-lg border border-gray-100 focus:border-blue-500 focus:ring focus:ring-blue-500">
                     <option value="">-- Pilih Kecamatan --</option>
                     @foreach($kecamatan as $kec)
                         <option value="{{ $kec->id }}" {{ old('kecamatan_id') == $kec->id ? 'selected' : '' }}>
@@ -149,6 +159,7 @@
             </div>
 
             {{-- TIPE LOKASI --}}
+            <!--
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Tipe Lokasi *</label>
                 <input type="text"
@@ -161,7 +172,7 @@
                 @error('lokasi_tipe')
                     <div class="text-red-500 text-sm mt-1"> {{ $message }}</div>
                 @enderror
-            </div>
+            </div> -->
 
             {{-- KONTAK LOKASI --}}
             <div>
@@ -179,7 +190,7 @@
 
             {{-- ALAMAT LOKASI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap *</label>
                 <textarea name="lokasi_alamat"
                           rows="4"
                           class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">{{ old('lokasi_alamat') }}</textarea>

@@ -22,7 +22,7 @@ class CreateTransporterTable extends Migration
             $table->smallInteger('created_by')->nullable();
             $table->smallInteger('updated_by')->nullable();
             $table->smallInteger('deleted_by')->nullable();
-            $table->string('flag_deleted',2);
+            $table->string('flag_deleted',2)->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

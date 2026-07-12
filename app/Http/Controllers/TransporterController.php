@@ -18,7 +18,7 @@ class TransporterController extends Controller
                 ->with('error', 'Anda tidak memiliki akses untuk melihat data dihalaman tersebut');
         }
 
-        $data = Transporter::whereNull('deleted_at')
+        $data = Transporter::orderBy('transporter_id')
             ->paginate(10);
 
         return view('transporter.index', [

@@ -43,7 +43,8 @@ return new class extends Migration
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
             $table->integer('deleted_by')->nullable();
-            $table->string('flag_deleted',2);
+            $table->string('flag_deleted',2)->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

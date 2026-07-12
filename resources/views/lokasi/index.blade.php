@@ -9,8 +9,7 @@
         <div class="flex items-center gap-2">
             @if(hasMenuAccess(11, 'mrr'))
             <a href="{{ url('/lokasi') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-white text-sm rounded-lg transition">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         class="w-4 h-4"
+                    <svg class="w-4 h-4"
                          fill="none"
                          viewBox="0 0 24 24"
                          stroke="currentColor">
@@ -24,8 +23,7 @@
             @endif
             @if(hasMenuAccess(11, 'mrc'))
             <a href="{{ url('/lokasi/create') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded-lg transition">
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         class="w-4 h-4"
+                    <svg class="w-4 h-4"
                          fill="none"
                          viewBox="0 0 24 24"
                          stroke="currentColor">
@@ -61,13 +59,8 @@
                         <th class="px-6 py-4">No</th>
                         <th class="px-6 py-4">Kode</th>
                         <th class="px-6 py-4">Nama Lokasi</th>
-                        <th class="px-6 py-4">Tipe</th>
-                        <th class="px-6 py-4">Kontak</th>
-                        <th class="px-6 py-4">Plant/Lokasi Oprasional</th>
-                        <th class="px-6 py-4">Shipto/Lokasi Tujuan</th>
-                        <th class="px-6 py-4">Latitude</th>
-                        <th class="px-6 py-4">Longitude</th>
-                        <th class="px-6 py-4">Radius/Jangkauan</th>
+                        <th class="px-6 py-4">Plant</th>
+                        <th class="px-6 py-4">Shipto</th>
                         <th class="px-6 py-4">PIC</th>
                         <th class="px-6 py-4">Kecamatan</th>
                         <th class="px-6 py-4">Alamat</th>
@@ -81,25 +74,39 @@
                             <td class="px-6 py-4 text-gray-500">{{ $data->firstItem() + $key }}</td>                           
                             <td class="px-6 py-4 text-xs font-semibold">{{ $lok->lokasi_kode }}</td>
                             <td class="px-6 py-4 text-xs font-semibold">{{ $lok->lokasi_nama }}</td>
-                            <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->lokasi_tipe ?? '-' }}</td>
-                            <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->lokasi_kontak ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs">{{ $lok->is_plant == '1' ? 'Ya' : 'Tidak' }}</td>
                             <td class="px-6 py-4 text-xs">{{ $lok->is_shipto == '1' ? 'Ya' : 'Tidak' }}</td>
-                            <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->latitude1 ?? '-' }}</td>
-                            <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->longitude1 ?? '-' }}</td>
-                            <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->radius1 ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->lokasi_pic ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->kecamatan ? $lok->kecamatan->kecamatan_nama : '-' }}</td>
                             <td class="px-6 py-4 text-xs text-gray-600 truncate max-w-xs" title="{{ $lok->lokasi_alamat }}">{{ $lok->lokasi_alamat }}</td>
-                            <td class="px-6 py-4 text-xs">{{ $lok->lokasi_status == '1' ? 'Aktif' : 'Tidak Aktif' }}</td>
+                            <td class="px-6 py-4 text-xs">
+                                @if($lok->lokasi_status == '1')
+                                    <span class="px-3 py-1 text-xs rounded-md bg-green-100 text-green-700">Aktif</span>
+                                @else
+                                    <span class="px-3 py-1 text-xs rounded-md bg-red-100 text-red-700">Tidak Aktif</span>
+                                @endif
+                            </td>
                             <td class="px-6 py-4">
                                 <div class="flex flex-col md:flex-row justify-center gap-2">
+                                    <a href="{{ url('/lokasi/detail') }}/{{ $lok->id }}"
+                                       class="p-2 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition"
+                                       title="Detail">
+                                            <svg class="w-5 h-5"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="m21 21-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0Z"/>
+                                            </svg>
+                                    </a>
                                     @if(hasMenuAccess(11, 'mru'))
                                     <a href="{{ url('/lokasi/edit') }}/{{ $lok->id }}"
                                        class="p-2 rounded-lg bg-yellow-100 text-yellow-600 hover:bg-yellow-200 transition"
                                        title="Edit">
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                 class="w-4 h-4"
+                                            <svg class="w-4 h-4"
                                                  fill="none"
                                                  viewBox="0 0 24 24"
                                                  stroke="currentColor">
@@ -115,8 +122,7 @@
                                        onclick="return confirm('Anda yakin akan menghapus data ini?')"
                                        class="p-2 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 transition"
                                        title="Delete">
-                                            <svg xmlns="http://www.w3.org/2000/svg"
-                                                 class="w-4 h-4"
+                                            <svg class="w-4 h-4"
                                                  fill="none"
                                                  viewBox="0 0 24 24"
                                                  stroke="currentColor">

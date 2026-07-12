@@ -13,11 +13,12 @@ return new class extends Migration
     {
         Schema::create('jenis_sim', function (Blueprint $table) {
             $table->id('jns_sim_id')->unsigned();
-            $table->string('jns_sim_nama',10);
+            $table->string('jns_sim_nama',20);
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
             $table->integer('deleted_by')->nullable();
-            $table->string('flag_deleted',2);
+            $table->string('flag_deleted',2)->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }

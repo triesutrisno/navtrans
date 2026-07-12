@@ -5,7 +5,7 @@ namespace App\Models;
 use App\Models\Supir;
 use Illuminate\Database\Eloquent\Model;
 
-class JenisSim extends Model
+class Jenissim extends Model
 {
     protected $table = 'jenis_sim';
     protected $primaryKey = 'jns_sim_id';

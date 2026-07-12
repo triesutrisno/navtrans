@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NAVTRANS</title>
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-gray-100">
 
@@ -36,7 +36,14 @@
 
             <!-- Ambil Menu Dari Database -->
             @foreach($menus as $menu)
-            <div x-data="{ openMenu: false }" class="flex-1 overflow-y-auto">
+            @php
+                $isActive = $menu->children->contains(function ($child) {
+                    return request()->is($child->menu_link . '*');
+                });
+            @endphp
+            <div x-data="{ 
+                    openMenu: {{ $isActive ? 'true' : 'false' }}   
+                }" class="flex-1 overflow-y-auto">
                 <button @click="openMenu = !openMenu" 
                     class="w-full flex justify-between px-3 py-2 hover:bg-red-600 rounded">
                     {{ $menu->menu_nama }}
@@ -46,7 +53,7 @@
                 <div x-show="openMenu" class="ml-4 mt-2 border-l-2 border-dashed border-white-400 space-y-1">
                     @foreach($menu->children as $child)
                         <a href="{{ url($child->menu_link) }}" class="block px-3 py-2 rounded 
-                            {{ request()->is($child->menu_link)
+                            {{ request()->is($child->menu_link . '*')
                                 ? 'bg-yellow-500 text-white'
                                 : 'text-white hover:bg-red-600'
                             }}
@@ -67,7 +74,7 @@
                 @csrf
 
                 <button 
-                    class="px-3 py-1 rounded-md bg-yellow-600 hover:bg-yellow-700 text-white shadow-sm transition">
+                    class="px-3 py-1 rounded-md bg-yellow-500 hover:bg-yellow-600 text-white shadow-sm transition">
                     Logout
                 </button>
             </form>

@@ -22,7 +22,7 @@ class SupirController extends Controller
         $data = Supir::with(['transporter', 'jenisSim', 'fleets'])
             //->whereNull('deleted_at')
             ->paginate(10);
-
+        
         return view('supir.index', compact('data'));
     }
 
@@ -233,7 +233,10 @@ class SupirController extends Controller
         }
 
         $data = Supir::findOrFail($id);
-        $data->update(['flag_deleted' => '1']);
+        $data->update([
+            'flag_deleted' => '1',
+            'deleted_by' => auth()->user()->id,
+        ]);
         $data->delete();
 
         return redirect('/supir')

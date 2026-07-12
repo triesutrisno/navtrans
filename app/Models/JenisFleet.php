@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Models\Fleet;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
-class JenisFleet extends Model
+class Jenisfleet extends Model
 {
+    use SoftDeletes;
     protected $table = 'jenis_fleet';
     protected $primaryKey = 'jns_fleet_id';
 
@@ -14,6 +16,9 @@ class JenisFleet extends Model
         'jns_fleet_kode',
         'jns_fleet_nama',
         'jns_fleet_tonase',
+        'created_by',
+        'updated_by',
+        'deleted_by',
         'flag_deleted',
     ];
 

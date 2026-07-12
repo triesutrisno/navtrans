@@ -5,6 +5,55 @@
 @section('subtitle', 'Halaman ini digunakan untuk menambah data armada ke dalam sistem')
 @section('content')
 
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const transporter = new TomSelect("#transporter_id",{
+        create:false,
+        sortField:{
+            field:"text",
+            direction:"asc"
+        }
+    });
+
+    const driver = new TomSelect("#supir_id",{
+        valueField: "id",
+        labelField: "text",
+        searchField: "text",
+        create:false
+    });
+
+    const baseUrl = "{{ url('/') }}";
+
+    transporter.on("change", function(value){
+
+        driver.clear(true);
+        driver.clearOptions();
+
+        if (!value) {
+            return;
+        }
+
+        fetch(baseUrl + "/armada/getsupir/" + value)
+            .then(response => response.json())
+            .then(data => {
+
+                console.log(data);
+
+                driver.addOptions(data);
+
+                driver.refreshOptions();
+
+                // membuka dropdown otomatis
+                driver.open();
+
+            });
+
+    });
+
+});
+</script>
+
 <div class="p-3 md:p-6">
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
         <form action="{{ url('/armada/store') }}" method="POST" class="space-y-5">
@@ -12,7 +61,7 @@
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Transporter</label>
-                <select name="transporter_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <select name="transporter_id" id="transporter_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih Transporter --</option>
                     @foreach($transporters as $transporter)
                         <option value="{{ $transporter->transporter_id }}" {{ old('transporter_id') == $transporter->transporter_id ? 'selected' : '' }}>{{ $transporter->transporter_nama }}</option>
@@ -23,7 +72,7 @@
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Supir</label>
-                <select name="supir_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
+                <select name="supir_id" id="supir_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih Supir --</option>
                     @foreach($supirs as $supir)
                         <option value="{{ $supir->supir_id }}" {{ old('supir_id') == $supir->supir_id ? 'selected' : '' }}>{{ $supir->driver_nama }}</option>
@@ -36,7 +85,7 @@
                 <label class="block text-sm font-medium text-gray-700 mb-2">Jenis Armada</label>
                 <select name="jns_fleet_id" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     <option value="">-- Pilih Jenis Armada --</option>
-                    @foreach($jenisFleets as $jenisFleet)
+                    @foreach($jenisfleets as $jenisFleet)
                         <option value="{{ $jenisFleet->jns_fleet_id }}" {{ old('jns_fleet_id') == $jenisFleet->jns_fleet_id ? 'selected' : '' }}>{{ $jenisFleet->jns_fleet_nama }}</option>
                     @endforeach
                 </select>
@@ -50,7 +99,7 @@
                     @error('fleet_nopol')<div class="text-red-500 text-sm mt-1">{{ $message }}</div>@enderror
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-2">No. Kendaraan</label>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">No. Pintu</label>
                     <input type="text" name="fleet_nopin" value="{{ old('fleet_nopin') }}" maxlength="10" class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
                     @error('fleet_nopin')<div class="text-red-500 text-sm mt-1">{{ $message }}</div>@enderror
                 </div>

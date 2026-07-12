@@ -151,6 +151,7 @@
             </div>
 
             {{-- TIPE LOKASI --}}
+            <!--
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Tipe Lokasi *</label>
                 <input type="text"
@@ -162,7 +163,7 @@
                 @error('lokasi_tipe')
                     <div class="text-red-500 text-sm mt-1"> {{ $message }}</div>
                 @enderror
-            </div>
+            </div>-->
 
             {{-- KONTAK LOKASI --}}
             <div>
@@ -180,7 +181,7 @@
 
             {{-- ALAMAT LOKASI --}}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Alamat Lengkap *</label>
                 <textarea name="lokasi_alamat"
                           rows="4"
                           class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">{{ old('lokasi_alamat', $data->lokasi_alamat) }}</textarea>

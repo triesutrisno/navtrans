@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Fleet;
-use App\Models\JenisFleet;
+use App\Models\Jenisfleet;
 use App\Models\Supir;
 use App\Models\Transporter;
 use Illuminate\Http\Request;
@@ -33,11 +33,11 @@ class ArmadaController extends Controller
                 ->with('error', 'Anda tidak memiliki akses untuk menambah data di halaman tersebut');
         }
 
-        $transporters = Transporter::whereNull('deleted_at')->orderBy('transporter_nama')->get();
-        $supirs = Supir::where('flag_deleted', '0')->where('driver_status', '1')->orderBy('driver_nama')->get();
-        $jenisFleets = JenisFleet::where('flag_deleted', '0')->orderBy('jns_fleet_nama')->get();
+        $transporters = Transporter::where('transporter_status','1')->orderBy('transporter_nama')->get();
+        $supirs = Supir::where('driver_status', '1')->orderBy('driver_nama')->get();
+        $jenisfleets = Jenisfleet::orderBy('jns_fleet_nama')->get();
 
-        return view('armada.create', compact('transporters', 'supirs', 'jenisFleets'));
+        return view('armada.create', compact('transporters', 'supirs', 'jenisfleets'));
     }
 
     public function store(Request $request)
@@ -246,5 +246,16 @@ class ArmadaController extends Controller
 
         return redirect('/armada')
             ->with('success', 'Data armada berhasil dihapus!');
+    }
+
+    public function getdriver($id)
+    {
+        
+        return Supir::where('transporter_id',$id)
+                ->orderBy('driver_nama')
+                ->get([
+                    'supir_id as id',
+                    'driver_nama as text'
+                ]);
     }
 }

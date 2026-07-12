@@ -18,6 +18,14 @@ class CreateMLokasiTable extends Migration
             $table->text('lokasi_alamat');
             $table->string('lokasi_tipe', 50);
             $table->string('lokasi_kontak', 50);
+            $table->string('lokasi_kode', 20);
+            $table->string('is_plant', 2);
+            $table->string('is_shipto', 2);
+            $table->string('latitude1', 50);
+            $table->string('longitude1', 50);
+            $table->string('radius', 50);
+            $table->string('lokasi_pic', 100);
+            $table->string('lokasi_status', 2);
             $table->softDeletes();
             $table->timestamps();
         });

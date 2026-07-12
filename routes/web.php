@@ -13,6 +13,8 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\TransporterController;
 use App\Http\Controllers\ArmadaController;
 use App\Http\Controllers\SupirController;
+use App\Http\Controllers\JenisfleetController;
+use App\Http\Controllers\JenissimController;
 
 Route::get('/', function () {
     //return view('welcome');
@@ -90,6 +92,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/lokasi/edit/{id}', [LokasiController::class, 'edit']);
         Route::post('/lokasi/update/{id}', [LokasiController::class, 'update'])->name('lokasi.update');
         Route::get('/lokasi/delete/{id}', [LokasiController::class, 'destroy'])->name('lokasi.delete');
+        Route::get('/lokasi/detail/{id}', [LokasiController::class, 'show'])->name('lokasi.detail');
 
         // Customer Routes
         Route::get('/customer', [CustomerController::class, 'index']);
@@ -113,7 +116,8 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/armada/store', [ArmadaController::class, 'store']);
         Route::get('/armada/edit/{id}', [ArmadaController::class, 'edit']);
         Route::post('/armada/update/{id}', [ArmadaController::class, 'update'])->name('armada.update');
-        Route::get('/armada/delete/{id}', [ArmadaController::class, 'destroy'])->name('armada.delete');
+        Route::get('/armada/delete/{id}', [ArmadaController::class, 'destroy'])->name('armada.delete');       
+        Route::get('/armada/getsupir/{id}', [ArmadaController::class, 'getdriver']);
 
         // Supir (Driver) Routes
         Route::get('/supir', [SupirController::class, 'index']);
@@ -121,7 +125,23 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/supir/store', [SupirController::class, 'store']);
         Route::get('/supir/edit/{id}', [SupirController::class, 'edit']);
         Route::post('/supir/update/{id}', [SupirController::class, 'update'])->name('supir.update');
-        Route::get('/supir/delete/{id}', [SupirController::class, 'destroy'])->name('supir.delete');
+        Route::get('/supir/delete/{id}', [SupirController::class, 'destroy'])->name('supir.delete'); 
+
+        // jenis fleet Routes
+        Route::get('/jenisfleet', [JenisfleetController::class, 'index']);
+        Route::get('/jenisfleet/create', [JenisfleetController::class, 'create']);
+        Route::post('/jenisfleet/store', [JenisfleetController::class, 'store']);
+        Route::get('/jenisfleet/edit/{id}', [JenisfleetController::class, 'edit']);
+        Route::post('/jenisfleet/update/{id}', [JenisfleetController::class, 'update']);
+        Route::get('/jenisfleet/delete/{id}', [JenisfleetController::class, 'destroy']);
+
+        // jenis sim Routes
+        Route::get('/jenissim', [JenissimController::class, 'index']);
+        Route::get('/jenissim/create', [JenissimController::class, 'create']);
+        Route::post('/jenissim/store', [JenissimController::class, 'store']);
+        Route::get('/jenissim/edit/{id}', [JenissimController::class, 'edit']);
+        Route::post('/jenissim/update/{id}', [JenissimController::class, 'update']);
+        Route::get('/jenissim/delete/{id}', [JenissimController::class, 'destroy']);
     });
 });
 

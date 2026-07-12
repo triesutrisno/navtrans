@@ -29,6 +29,26 @@ class LokasiController extends Controller
     }
 
     /**
+     * show one data of the resource.
+     */
+    public function show($id)
+    {
+        if (!hasMenuAccess(11, 'mrr')) {
+            return redirect('/dashboard')
+                ->with('error', 'Anda tidak memiliki akses untuk melihat data dihalaman tersebut');
+        }
+
+        $data = Lokasi::with([
+                    'kecamatan.kota.propinsi'
+                ])
+                ->findOrFail($id);
+        #dd($data);
+        return view('lokasi.detail', [
+            'data' => $data,
+        ]);
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()
@@ -68,9 +88,9 @@ class LokasiController extends Controller
             ],
             'lokasi_alamat' => [
                 'required',
+                'max:250',
             ],
             'lokasi_tipe' => [
-                'required',
                 'max:50',
             ],
             'lokasi_kontak' => [
@@ -114,8 +134,7 @@ class LokasiController extends Controller
             'lokasi_nama.required' => 'Nama lokasi wajib diisi',
             'lokasi_nama.max' => 'Nama lokasi maksimal 100 karakter',
             'lokasi_alamat.required' => 'Alamat lokasi wajib diisi',
-            'lokasi_tipe.required' => 'Tipe lokasi wajib diisi',
-            'lokasi_tipe.max' => 'Tipe lokasi maksimal 50 karakter',
+            'lokasi_alamat.max' => 'Alamat lokasi maksimal 250 karakter',
             'lokasi_kontak.required' => 'Kontak lokasi wajib diisi',
             'lokasi_kontak.max' => 'Kontak lokasi maksimal 50 karakter',
             'is_plant.required' => 'Flag plant wajib dipilih',
@@ -133,16 +152,16 @@ class LokasiController extends Controller
         Lokasi::create([
             'kecamatan_id' => $request->kecamatan_id,
             'lokasi_kode' => $request->lokasi_kode,
-            'lokasi_nama' => $request->lokasi_nama,
+            'lokasi_nama' => strtoupper($request->lokasi_nama),
             'lokasi_alamat' => $request->lokasi_alamat,
-            'lokasi_tipe' => $request->lokasi_tipe,
+            #'lokasi_tipe' => $request->lokasi_tipe,
             'lokasi_kontak' => $request->lokasi_kontak,
             'is_plant' => $request->is_plant,
             'is_shipto' => $request->is_shipto,
             'latitude1' => $request->latitude1,
             'longitude1' => $request->longitude1,
             'radius1' => $request->radius1,
-            'lokasi_pic' => $request->lokasi_pic,
+            'lokasi_pic' => ucwords($request->lokasi_pic),
             'lokasi_status' => $request->lokasi_status,
         ]);
 
@@ -195,9 +214,9 @@ class LokasiController extends Controller
             ],
             'lokasi_alamat' => [
                 'required',
+                'max:250',
             ],
             'lokasi_tipe' => [
-                'required',
                 'max:50',
             ],
             'lokasi_kontak' => [
@@ -241,8 +260,7 @@ class LokasiController extends Controller
             'lokasi_nama.required' => 'Nama lokasi wajib diisi',
             'lokasi_nama.max' => 'Nama lokasi maksimal 100 karakter',
             'lokasi_alamat.required' => 'Alamat lokasi wajib diisi',
-            'lokasi_tipe.required' => 'Tipe lokasi wajib diisi',
-            'lokasi_tipe.max' => 'Tipe lokasi maksimal 50 karakter',
+            'lokasi_alamat.max' => 'Alamat lokasi maksimal 50 karakter',
             'lokasi_kontak.required' => 'Kontak lokasi wajib diisi',
             'lokasi_kontak.max' => 'Kontak lokasi maksimal 50 karakter',
             'is_plant.required' => 'Flag plant wajib dipilih',
@@ -260,16 +278,16 @@ class LokasiController extends Controller
         $data->update([
             'kecamatan_id' => $request->kecamatan_id,
             'lokasi_kode' => $request->lokasi_kode,
-            'lokasi_nama' => $request->lokasi_nama,
+            'lokasi_nama' => strtoupper($request->lokasi_nama),
             'lokasi_alamat' => $request->lokasi_alamat,
-            'lokasi_tipe' => $request->lokasi_tipe,
+            #'lokasi_tipe' => $request->lokasi_tipe,
             'lokasi_kontak' => $request->lokasi_kontak,
             'is_plant' => $request->is_plant,
             'is_shipto' => $request->is_shipto,
             'latitude1' => $request->latitude1,
             'longitude1' => $request->longitude1,
             'radius1' => $request->radius1,
-            'lokasi_pic' => $request->lokasi_pic,
+            'lokasi_pic' => ucwords($request->lokasi_pic),
             'lokasi_status' => $request->lokasi_status,
         ]);
 
