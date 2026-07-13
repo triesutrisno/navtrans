@@ -21,25 +21,23 @@ return new class extends Migration
             // foreign key ke tabel transporter
             $table->foreignId('transporter_id')
                   ->references('transporter_id')
-                  ->on('transporter')
-                  ->nullable();
+                  ->on('transporter');
             // foreign key ke tabel supir
             $table->foreignId('supir_id')
                   ->references('supir_id')
-                  ->on('supir')
-                  ->nullable();
+                  ->on('supir');
             $table->string('fleet_nopol',10);
             $table->string('fleet_nopin',10);
             $table->string('thn_pembuatan',4);
-            $table->string('no_stnk',20);
+            $table->string('no_stnk',20)->nullable();
             $table->date('tgl_expired_kir');
             $table->date('tgl_expired_stnk');
             $table->date('tgl_expired_pajak');
             $table->string('flag_blokir',2);
-            $table->string('alasan_blokir',100);
+            $table->string('alasan_blokir',100)->nullable();
             $table->string('fleet_status',4);
-            $table->string('vendor_gps',100);
-            $table->string('emai',100);
+            $table->string('vendor_gps',100)->nullable();
+            $table->string('emai',100)->nullable();
             $table->integer('created_by')->nullable();
             $table->integer('updated_by')->nullable();
             $table->integer('deleted_by')->nullable();

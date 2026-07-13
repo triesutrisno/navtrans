@@ -58,7 +58,6 @@
                         <th class="px-6 py-4">Transporter</th>
                         <th class="px-6 py-4">Supir</th>
                         <th class="px-6 py-4">Jenis Armada</th>
-                        <th class="px-6 py-4">Tahun</th>
                         <th class="px-6 py-4">Status</th>
                         <th class="px-6 py-4 text-center">Action</th>
                     </tr>
@@ -72,7 +71,6 @@
                             <td class="px-6 py-4 text-xs">{{ optional($item->transporter)->transporter_nama ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs">{{ optional($item->supir)->driver_nama ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs">{{ optional($item->jenisFleet)->jns_fleet_nama ?? '-' }}</td>
-                            <td class="px-6 py-4 text-xs">{{ $item->thn_pembuatan }}</td>
                             <td class="px-6 py-4">
                                 @if($item->fleet_status == '1')
                                     <span class="px-3 py-1 text-xs rounded-md bg-green-100 text-green-700">Aktif</span>
@@ -82,6 +80,22 @@
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex flex-col md:flex-row justify-center gap-2">
+                                    @if(hasMenuAccess(10, 'mrr'))
+                                    <a href="{{ url('/armada/detail') }}/{{ $item->fleet_id }}"
+                                       class="p-2 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition"
+                                       title="Detail">
+                                            <svg class="w-5 h-5"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="m21 21-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0Z"/>
+                                            </svg>
+                                    </a>
+                                    @endif
                                     @if(hasMenuAccess(10, 'mru'))
                                     <a href="{{ url('/armada/edit/'.$item->fleet_id) }}" class="p-2 rounded-lg bg-yellow-100 text-yellow-600 hover:bg-yellow-200 transition" title="Edit">
                                         Edit

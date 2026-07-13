@@ -26,6 +26,23 @@ class ArmadaController extends Controller
         return view('armada.index', compact('data'));
     }
 
+    public function show($id)
+    {
+        if (!hasMenuAccess(11, 'mrr')) {
+            return redirect('/dashboard')
+                ->with('error', 'Anda tidak memiliki akses untuk melihat data dihalaman tersebut');
+        }
+
+        $data = Fleet::with([
+                    'transporter','supir.jenisSim','jenisFleet'
+                ])
+                ->findOrFail($id);
+        #dd($data);
+        return view('armada.detail', [
+            'data' => $data,
+        ]);
+    }
+
     public function create()
     {
         if (!hasMenuAccess(self::MENU_ID, 'mrc')) {

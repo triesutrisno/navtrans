@@ -63,7 +63,7 @@
                         <th class="px-6 py-4">Shipto</th>
                         <th class="px-6 py-4">PIC</th>
                         <th class="px-6 py-4">Kecamatan</th>
-                        <th class="px-6 py-4">Alamat</th>
+                        <!--<th class="px-6 py-4">Alamat</th>-->
                         <th class="px-6 py-4">Status</th>
                         <th class="px-6 py-4 text-center">Action</th>
                     </tr>
@@ -78,7 +78,7 @@
                             <td class="px-6 py-4 text-xs">{{ $lok->is_shipto == '1' ? 'Ya' : 'Tidak' }}</td>
                             <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->lokasi_pic ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs text-gray-600">{{ $lok->kecamatan ? $lok->kecamatan->kecamatan_nama : '-' }}</td>
-                            <td class="px-6 py-4 text-xs text-gray-600 truncate max-w-xs" title="{{ $lok->lokasi_alamat }}">{{ $lok->lokasi_alamat }}</td>
+                            <!--<td class="px-6 py-4 text-xs text-gray-600 truncate max-w-xs" title="{{ $lok->lokasi_alamat }}">{{ $lok->lokasi_alamat }}</td>-->
                             <td class="px-6 py-4 text-xs">
                                 @if($lok->lokasi_status == '1')
                                     <span class="px-3 py-1 text-xs rounded-md bg-green-100 text-green-700">Aktif</span>

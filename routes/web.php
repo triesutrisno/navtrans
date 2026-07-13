@@ -118,6 +118,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/armada/update/{id}', [ArmadaController::class, 'update'])->name('armada.update');
         Route::get('/armada/delete/{id}', [ArmadaController::class, 'destroy'])->name('armada.delete');       
         Route::get('/armada/getsupir/{id}', [ArmadaController::class, 'getdriver']);
+        Route::get('/armada/detail/{id}', [ArmadaController::class, 'show']);
 
         // Supir (Driver) Routes
         Route::get('/supir', [SupirController::class, 'index']);

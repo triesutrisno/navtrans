@@ -27,7 +27,7 @@ class Supir extends Model
         'driver_status',
         'flag_deleted',
     ];
-
+    
     public function transporter()
     {
         return $this->belongsTo(Transporter::class, 'transporter_id', 'transporter_id');
