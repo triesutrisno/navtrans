@@ -35,12 +35,13 @@ class AppServiceProvider extends ServiceProvider
                                 $q->whereIn('role.role_nama', function ($query) use ($user) {
                                     $query->select('role_nama')
                                         ->from('userrole')
-                                        ->where('user_id', $user->id);
+                                        ->where('user_id', $user->id)
+                                        ->where('userrole_status', '1');
 
-                                });
+                                })
+                                ->where('role_status', '1');
                             })
                             ->orderBy('menu_sort');
-
                     }
                 ])
                 ->whereNull('menu_parent')
@@ -51,7 +52,8 @@ class AppServiceProvider extends ServiceProvider
                         $query->select('role_nama')
                             ->from('userrole')
                             ->where('user_id', $user->id);
-                    });
+                    })
+                    ->where('role_status', '1');
                 })
                 ->orderBy('menu_sort')
                 ->get();

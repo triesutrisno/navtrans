@@ -15,6 +15,12 @@ use App\Http\Controllers\ArmadaController;
 use App\Http\Controllers\SupirController;
 use App\Http\Controllers\JenisfleetController;
 use App\Http\Controllers\JenissimController;
+use App\Http\Controllers\UomController;
+use App\Http\Controllers\KonversiController;
+use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\JenisorderController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\NextnumberController;
 
 Route::get('/', function () {
     //return view('welcome');
@@ -143,6 +149,58 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/jenissim/edit/{id}', [JenissimController::class, 'edit']);
         Route::post('/jenissim/update/{id}', [JenissimController::class, 'update']);
         Route::get('/jenissim/delete/{id}', [JenissimController::class, 'destroy']);
+
+        // jenis uom Routes
+        Route::get('/uom', [UomController::class, 'index']);
+        Route::get('/uom/create', [UomController::class, 'create']);
+        Route::post('/uom/store', [UomController::class, 'store']);
+        Route::get('/uom/edit/{id}', [UomController::class, 'edit']);
+        Route::post('/uom/update/{id}', [UomController::class, 'update']);
+        Route::get('/uom/delete/{id}', [UomController::class, 'destroy']);
+
+        // jenis konversi Routes
+        Route::get('/konversi', [KonversiController::class, 'index']);
+        Route::get('/konversi/create', [KonversiController::class, 'create']);
+        Route::post('/konversi/store', [KonversiController::class, 'store']);
+        Route::get('/konversi/edit/{id}', [KonversiController::class, 'edit']);
+        Route::post('/konversi/update/{id}', [KonversiController::class, 'update']);
+        Route::get('/konversi/delete/{id}', [KonversiController::class, 'destroy']);
+
+        // jenis material Routes
+        Route::get('/material', [MaterialController::class, 'index']);
+        Route::get('/material/create', [MaterialController::class, 'create']);
+        Route::post('/material/store', [MaterialController::class, 'store']);
+        Route::get('/material/edit/{id}', [MaterialController::class, 'edit']);
+        Route::post('/material/update/{id}', [MaterialController::class, 'update']);
+        Route::get('/material/delete/{id}', [MaterialController::class, 'destroy']);
+
+        // jenisorder Routes
+        Route::get('/jnsorder', [JenisorderController::class, 'index']);
+        Route::get('/jnsorder/create', [JenisorderController::class, 'create']);
+        Route::post('/jnsorder/store', [JenisorderController::class, 'store']);
+        Route::get('/jnsorder/edit/{id}', [JenisorderController::class, 'edit']);
+        Route::post('/jnsorder/update/{id}', [JenisorderController::class, 'update']);
+        Route::get('/jnsorder/delete/{id}', [JenisorderController::class, 'destroy']);
+
+        // nextnember Routes
+        Route::get('/nextnumber', [NextnumberController::class, 'index']);
+        Route::get('/nextnumber/create', [NextnumberController::class, 'create']);
+        Route::post('/nextnumber/store', [NextnumberController::class, 'store']);
+        Route::get('/nextnumber/edit/{id}', [NextnumberController::class, 'edit']);
+        Route::post('/nextnumber/update/{id}', [NextnumberController::class, 'update']);
+        Route::get('/nextnumber/delete/{id}', [NextnumberController::class, 'destroy']);
+    });
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::middleware(['auth', 'role:RoleAdmin,RoleTransaksi'])->group(function () {
+        // Sales Order Routes
+        Route::get('/order', [OrderController::class, 'index']);
+        Route::get('/order/create', [OrderController::class, 'create']);
+        Route::post('/order/store', [OrderController::class, 'store']);
+        Route::get('/order/edit/{id}', [OrderController::class, 'edit']);
+        Route::post('/order/update/{id}', [OrderController::class, 'update']);
+        Route::get('/order/delete/{id}', [OrderController::class, 'destroy']);
     });
 });
 

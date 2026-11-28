@@ -8,12 +8,24 @@
 </head>
 <body class="bg-gray-100">
 
-<div x-data="{ open: false }" class="flex h-screen overflow-hidden">
+<!--<div x-data="{ open: false }" class="flex h-screen overflow-hidden">-->
+@php
+    $activeMenuId = $menus->first(function ($menu) {
+        return $menu->children->contains(function ($child) {
+            return request()->is($child->menu_link . '*');
+        });
+    })?->getKey();
+@endphp
+
+<div x-data="{
+    open: false,
+    activeMenu: @js($activeMenuId)
+}" class="flex h-screen overflow-hidden">
 
     <!-- SIDEBAR -->
     <aside 
         :class="open ? 'translate-x-0' : '-translate-x-full'"
-        class="fixed z-40 inset-y-0 left-0 w-64 bg-red-700 text-white 
+        class="fixed z-40 inset-y-0 left-0 w-64 shrink-0 bg-red-700 text-white 
                transform transition duration-200 ease-in-out
                md:relative md:translate-x-0
                flex flex-col">
@@ -32,40 +44,52 @@
             <!-- MENU -->
             <a href="{{ url('/dashboard') }}" class="block px-3 py-2 rounded hover:bg-red-600">
                 Dashboard
-            </a>
-
+            </a>            
             <!-- Ambil Menu Dari Database -->
             @foreach($menus as $menu)
-            @php
-                $isActive = $menu->children->contains(function ($child) {
-                    return request()->is($child->menu_link . '*');
-                });
-            @endphp
-            <div x-data="{ 
-                    openMenu: {{ $isActive ? 'true' : 'false' }}   
-                }" class="flex-1 overflow-y-auto">
-                <button @click="openMenu = !openMenu" 
-                    class="w-full flex justify-between px-3 py-2 hover:bg-red-600 rounded">
-                    {{ $menu->menu_nama }}
-                    <span x-text="openMenu ? '-' : '+'"></span>
-                </button>
 
-                <div x-show="openMenu" class="ml-4 mt-2 border-l-2 border-dashed border-white-400 space-y-1">
-                    @foreach($menu->children as $child)
-                        <a href="{{ url($child->menu_link) }}" class="block px-3 py-2 rounded 
-                            {{ request()->is($child->menu_link . '*')
-                                ? 'bg-yellow-500 text-white'
-                                : 'text-white hover:bg-red-600'
-                            }}
-                            ">
-                            {{ $child->menu_nama }}
-                        </a>
-                    @endforeach
+                @php
+                    $menuKey = $menu->getKey();
+                @endphp
+
+                <div>
+
+                    <!-- MENU INDUK -->
+                    <button
+                        @click="activeMenu = activeMenu === @js($menuKey) ? null : @js($menuKey)"
+                        class="w-full flex justify-between px-3 py-2 hover:bg-red-600 rounded">
+
+                        {{ $menu->menu_nama }}
+
+                        <span x-text="activeMenu === @js($menuKey) ? '-' : '+'"></span>
+                    </button>
+
+                    <!-- SUB MENU -->
+                    <div
+                        x-show="activeMenu === @js($menuKey)"
+                        x-transition
+                        class="ml-4 mt-2 border-l-2 border-dashed border-white-400 space-y-1">
+
+                        @foreach($menu->children as $child)
+
+                            <a href="{{ url($child->menu_link) }}"
+                                class="block px-3 py-2 rounded
+                                {{ request()->is($child->menu_link . '*')
+                                    ? 'bg-yellow-500 text-white'
+                                    : 'text-white hover:bg-red-600'
+                                }}">
+
+                                {{ $child->menu_nama }}
+
+                            </a>
+
+                        @endforeach
+
+                    </div>
+
                 </div>
-            </div>
 
-        @endforeach
-
+            @endforeach
         </div>        
         <div class="p-4 border-t border-white/30 text-sm flex-shrink-0">
             <div>{{ auth()->user()->name }}</div>
@@ -87,7 +111,7 @@
     </div>
 
     <!-- MAIN -->
-    <div class="flex-1 flex flex-col w-full">
+    <div class="flex-1 min-w-0 flex flex-col">
 
         <!-- HEADER -->
         <header class="bg-white shadow p-4 flex justify-between items-center">
@@ -111,7 +135,7 @@
         </header>
 
         <!-- CONTENT -->
-        <main class="p-6 overflow-y-auto flex-1">            
+        <main class="p-6 overflow-y-auto overflow-x-auto flex-1 min-w-0">          
             <!-- Halaman Utama -->
             @if(session('error'))
                 <div class="mb-4 p-4 rounded-lg bg-red-100 text-red-700">

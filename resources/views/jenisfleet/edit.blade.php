@@ -61,7 +61,7 @@
             
             {{-- BUTTONS --}}
             <div class="flex justify-end gap-3 mt-8">
-                <a href="{{ url('/propinsi') }}" class="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100 transition">Kembali</a>
+                <a href="{{ url('/jenisfleet') }}" class="px-4 py-2 rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100 transition">Kembali</a>
                 <button type="submit" class="px-4 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition">Simpan</button>
             </div>
         </form>
