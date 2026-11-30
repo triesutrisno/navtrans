@@ -89,18 +89,11 @@ document.addEventListener("DOMContentLoaded", function(){
                     {{-- TANGGAL ORDER --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">
-                            Tgl Order *
+                            Tgl Order : {{ \Carbon\Carbon::parse($data->order_date)->format('d-m-Y') }}
                         </label>
-                        <input type="date"
-                            name="order_date"
-                            value="{{ $data->order_date }}"
-                            readonly = true
-                            class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
-
-                        @error('order_date')
-                            <div class="text-red-500 text-sm mt-1">{{ $message }}</div>
-                        @enderror
                     </div>
+
+                    <br />
 
                     {{-- CUSTOMER --}}
                     <div>
@@ -201,27 +194,6 @@ document.addEventListener("DOMContentLoaded", function(){
                         @enderror
                     </div>
 
-                    {{-- ORDER NUMBER --}}
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
-                            No Order *
-                        </label>
-                        <input type="text"
-                            name="order_number"
-                            value="{{ $data->order_number }}"
-                            readonly = true
-                            class="w-full rounded-md border border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-200">
-
-                        @error('order_number')
-                            <div class="text-red-500 text-sm mt-1">{{ $message }}</div>
-                        @enderror
-                    </div>                   
-
-                </div>
-
-                {{-- KOLOM KANAN --}}
-                <div class="space-y-5">
-
                     {{-- TANGGAL RENCANA KIRIM --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-2">
@@ -235,7 +207,21 @@ document.addEventListener("DOMContentLoaded", function(){
                         @error('tgl_kirim')
                             <div class="text-red-500 text-sm mt-1">{{ $message }}</div>
                         @enderror
-                    </div>
+                    </div>               
+
+                </div>
+
+                {{-- KOLOM KANAN --}}
+                <div class="space-y-5">
+
+                    {{-- ORDER NUMBER --}}
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            No Order : <span class="text-red-500 text-sm mt-1">{{ $data->order_number }}</span>
+                        </label>
+                    </div>    
+                    
+                    <br />
 
                     {{-- JENIS ORDER --}}
                     <div>

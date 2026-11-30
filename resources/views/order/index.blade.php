@@ -57,17 +57,12 @@
                 <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
                     <tr>
                         <th class="px-6 py-4">No</th>
-                        <th class="px-6 py-4">Jenis Order</th>
                         <th class="px-6 py-4">Order Number</th>
                         <th class="px-6 py-4">Tgl Order</th>
                         <th class="px-6 py-4">Tgl Rencana Kirim</th>
                         <th class="px-6 py-4">Customer</th>
                         <th class="px-6 py-4">Lokasi Muat</th>
                         <th class="px-6 py-4">Lokasi Bongkar</th>
-                        <th class="px-6 py-4">Material</th>
-                        <th class="px-6 py-4">Qty</th>
-                        <th class="px-6 py-4">Ton Qty</th>
-                        <th class="px-6 py-4">UoM</th>
                         <th class="px-6 py-4">Jenis Armada</th>
                         <th class="px-6 py-4">Status</th>
                         <th class="px-6 py-4 text-center">Action</th>
@@ -77,17 +72,12 @@
                     @forelse($data as $key => $item)
                         <tr class="hover:bg-gray-50 transition">
                             <td class="px-6 py-4 text-xs">{{ $data->firstItem() + $key }}</td>
-                            <td class="px-6 py-4 text-xs">{{ optional($item->rjnsorder)->jns_order_kode ?? '-'  }}</td>
                             <td class="px-6 py-4 text-xs">{{ $item->order_number }}</td>
                             <td class="px-6 py-4 text-xs">{{ $item->order_date }}</td>
                             <td class="px-6 py-4 text-xs">{{ $item->tgl_kirim }}</td>
                             <td class="px-6 py-4 text-xs">{{ optional($item->rcustomer)->customer_nama ?? '-' }}</td>                            
                             <td class="px-6 py-4 text-xs">{{ optional($item->rplant)->lokasi_nama ?? '-' }}</td>                           
-                            <td class="px-6 py-4 text-xs">{{ optional($item->rshipto)->lokasi_nama ?? '-' }}</td>                   
-                            <td class="px-6 py-4 text-xs">{{ optional($item->rmaterial)->material_nama ?? '-' }}</td>
-                            <td class="px-6 py-4 text-xs">{{ $item->qty }}</td>
-                            <td class="px-6 py-4 text-xs">{{ $item->ton_qty }}</td>                   
-                            <td class="px-6 py-4 text-xs">{{ optional($item->ruom)->uom_kode ?? '-' }}</td>
+                            <td class="px-6 py-4 text-xs">{{ optional($item->rshipto)->lokasi_nama ?? '-' }}</td>
                             <td class="px-6 py-4 text-xs">{{ optional($item->rjnsfleet)->jns_fleet_nama ?? '-'  }}</td>
                             <td class="px-6 py-4">
                                 @if($item->order_status == '1')
@@ -98,6 +88,22 @@
                             </td>
                             <td class="px-6 py-4">
                                 <div class="flex flex-col md:flex-row justify-center gap-2">
+                                    @if(hasMenuAccess(23, 'mrr'))
+                                    <a href="{{ url('/order/detail') }}/{{ $item->order_id }}"
+                                       class="p-2 rounded-lg bg-blue-100 text-blue-600 hover:bg-blue-200 transition"
+                                       title="Detail">
+                                            <svg class="w-5 h-5"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke="currentColor">
+
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="m21 21-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0Z"/>
+                                            </svg>
+                                    </a>
+                                    @endif
                                     @if(hasMenuAccess(23, 'mru'))
                                     <a href="{{ url('/order/edit') }}/{{ $item->order_id }}"
                                        class="p-2 rounded-lg bg-yellow-100 text-yellow-600 hover:bg-yellow-200 transition"
@@ -134,7 +140,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="15" class="px-6 py-10 text-center text-gray-400">Data Kosong !</td>
+                            <td colspan="10" class="px-6 py-10 text-center text-gray-400">Data Kosong !</td>
                         </tr>
                     @endforelse
                 </tbody>

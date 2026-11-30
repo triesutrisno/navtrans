@@ -28,12 +28,43 @@ class OrderController extends Controller
         }
 
        
-        $data = Order::with(['rcustomer', 'rmaterial', 'rplant', 'rshipto', 'ruom', 'rjnsorder', 'rjnsfleet'])
+        $data = Order::with([
+                'rcustomer', 
+                #'rmaterial', 
+                'rplant', 
+                'rshipto', 
+                'ruom', 
+                #'rjnsorder', 
+                'rjnsfleet'
+            ])
             ->paginate(10);
 
         #dd($data);
 
         return view('order.index', [
+            'data' => $data,
+        ]);
+    }
+
+    public function show($id)
+    {
+        if (!hasMenuAccess(23, 'mrr')) {
+            return redirect('/dashboard')
+                ->with('error', 'Anda tidak memiliki akses untuk melihat data dihalaman tersebut');
+        }
+
+        $data = Order::with([
+                    'rcustomer', 
+                    'rmaterial', 
+                    'rplant', 
+                    'rshipto', 
+                    'ruom', 
+                    'rjnsorder', 
+                    'rjnsfleet'
+                ])
+                ->findOrFail($id);
+        #dd($data);
+        return view('order.detail', [
             'data' => $data,
         ]);
     }
@@ -48,9 +79,9 @@ class OrderController extends Controller
                 ->with('error', 'Anda tidak memiliki akses untuk menambah data dihalaman tersebut');
         }
 
-        $dtCustomer = Customer::whereNull('deleted_at')->orderBy('customer_nama')->get();
+        $dtCustomer = Customer::whereNull('deleted_at')->where('customer_status','1')->orderBy('customer_nama')->get();
         $dtMaterial = Material::whereNull('deleted_at')->orderBy('material_nama')->get();
-        $dtLokasi = Lokasi::whereNull('deleted_at')->orderBy('lokasi_nama')->get();
+        $dtLokasi = Lokasi::whereNull('deleted_at')->where('lokasi_status','1')->orderBy('lokasi_nama')->get();
         $dtUom = Uom::whereNull('deleted_at')->orderBy('uom_kode')->get();
         $dtjnsOrder = Jenisorder::whereNull('deleted_at')->orderBy('jns_order_id')->get();
         $dtjnsfleet = Jenisfleet::whereNull('deleted_at')->orderBy('jns_fleet_id')->get();
@@ -205,10 +236,10 @@ class OrderController extends Controller
             'jns_order_id' => [
                 'required',
             ],
-            'order_number' => [
-                'required',
-                'max:15',
-            ],
+            #'order_number' => [
+            #    'required',
+            #    'max:15',
+            #],
             'tgl_kirim' => [
                 'required',
             ],
@@ -223,8 +254,8 @@ class OrderController extends Controller
             'jns_fleet_id.required' => 'Jenis Fleet wajib diisi',    
             'plant.required' => 'Plant wajib diisi',    
             'shipto.required' => 'Shipto wajib diisi',      
-            'order_number.required' => 'No Order wajib diisi',  
-            'order_number.max' => 'Tahun maksimal 15 karakter',    
+            #'order_number.required' => 'No Order wajib diisi',  
+            #'order_number.max' => 'Tahun maksimal 15 karakter',    
             'tgl_kirim.required' => 'Tgl rencana Kirim wajib diisi',    
             'qty.required' => 'Qty wajib diisi',   
         ]);
@@ -239,8 +270,8 @@ class OrderController extends Controller
             'plant' => $request->plant,
             'shipto' => $request->shipto,
             'jns_fleet_id' => $request->jns_fleet_id,
-            'order_number' => $request->order_number,
-            'order_date' => $request->order_date,
+            #'order_number' => $request->order_number,
+            #'order_date' => $request->order_date,
             'tgl_kirim' => $request->tgl_kirim,
             'tgl_rencana_kedatangan' => null,
             'tgl_expired' => $tgl_expired->format('Y-m-d'),

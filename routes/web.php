@@ -201,6 +201,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/order/edit/{id}', [OrderController::class, 'edit']);
         Route::post('/order/update/{id}', [OrderController::class, 'update']);
         Route::get('/order/delete/{id}', [OrderController::class, 'destroy']);
+        Route::get('/order/detail/{id}', [OrderController::class, 'show']);
     });
 });
 
